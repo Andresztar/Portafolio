@@ -1,0 +1,380 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Desarrollador Java Fullstack</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Open Sans', Arial, sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      /* Fondo con imagen proporcionada */
+      background: #0e1525 url('fondo.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      background: rgba(34, 34, 59, 0.85);
+      color: #fff;
+      padding: 32px 0 26px 0;
+      text-align: center;
+      position: relative;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #9a8c98;
+      object-fit: cover;
+      margin-bottom: 12px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(34,34,59,0.18);
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      margin-bottom: 2px;
+      letter-spacing: 2px;
+    }
+    header p {
+      font-size: 1.4rem;
+      color: #c9ada7;
+      margin-top: 0;
+      font-family: 'Open Sans', sans-serif;
+    }
+    nav {
+      background: rgba(154, 140, 152, 0.92);
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 15px 0;
+      box-shadow: 0 2px 8px rgba(34,34,59,0.07);
+      position: relative;
+      z-index: 1;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.18rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav a:hover {
+      color: #22223b;
+    }
+    section {
+      padding: 42px 20px;
+      max-width: 1050px;
+      margin: auto;
+      background: rgba(255,255,255,0.85);
+      border-radius: 24px;
+      box-shadow: 0 4px 18px rgba(34,34,59,0.10);
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      color: #22223b;
+      margin-bottom: 22px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(34,34,59,0.09);
+      padding: 22px 18px;
+      border: 2px solid #c9ada7;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 24px rgba(34,34,59,0.13);
+      border-color: #4a4e69;
+    }
+    .card h3 {
+      margin-top: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #4a4e69;
+      font-size: 1.3rem;
+    }
+    .card a {
+      color: #0074d9;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 5px;
+      transition: color 0.2s;
+    }
+    .card a:hover {
+      color: #22223b;
+      text-decoration: underline;
+    }
+    /* Habilidades con logos minimalistas y grandes */
+    .skills-icons-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 38px;
+      margin-top: 13px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .skill-icon-card {
+      background: #fff;
+      border-radius: 40px;
+      box-shadow: 0 4px 18px rgba(34,34,59,0.11);
+      border: 2px solid #c9ada7;
+      width: 170px; height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      cursor: pointer;
+      padding: 18px 0 0 0;
+    }
+    .skill-icon-card:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 8px 24px #4a4e6944;
+      border-color: #4a4e69;
+      z-index: 1;
+    }
+    .skill-icon-card svg, .skill-icon-card img {
+      width: 100px; height: 100px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .skill-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      color: #4a4e69;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-align: center;
+      margin-bottom: 0;
+      margin-top: 12px;
+    }
+    .contact-icons {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: #fff;
+      border: 2px solid #c9ada7;
+      border-radius: 32px;
+      padding: 9px 22px;
+      box-shadow: 0 2px 8px rgba(34,34,59,0.11);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      color: #22223b;
+      text-decoration: none;
+      font-size: 1.08rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .contact-link:hover {
+      box-shadow: 0 4px 16px rgba(34,34,59,0.17);
+      border-color: #4a4e69;
+      color: #4a4e69;
+    }
+    .contact-link svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+    .contact-email {
+      font-size: 1.09rem;
+      margin-bottom: 12px;
+      font-family: 'Open Sans', sans-serif;
+      color: #22223b;
+      font-weight: 500;
+      background: #fff;
+      border-radius: 22px;
+      padding: 6px 18px;
+      display: inline-block;
+      border: 2px solid #c9ada7;
+      box-shadow: 0 2px 8px rgba(34,34,59,0.09);
+    }
+    footer {
+      text-align: center;
+      background: rgba(34, 34, 59, 0.95);
+      color: #fff;
+      padding: 22px;
+      margin-top: 44px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.07rem;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 900px) {
+      .skills-icons-list { gap: 18px; }
+      .skill-icon-card { width: 120px; height: 140px;}
+      .skill-icon-card svg { width: 70px; height: 70px;}
+      .skill-name { font-size: .97rem; }
+    }
+    @media (max-width: 650px) {
+      header h1 { font-size: 2.1rem; }
+      section { padding: 30px 8px; }
+      .card { padding: 18px 8px; }
+      nav { gap: 15px; font-size: 1rem; }
+      .contact-link { padding: 9px 9px; font-size: 0.92rem; }
+      .contact-link svg { width: 22px; height: 22px;}
+      .skills-icons-list { gap: 10px; }
+      .skill-icon-card { width: 90px; height: 110px; }
+      .skill-icon-card svg { width: 46px; height: 46px;}
+      .skill-name { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="avatar.jpeg" alt="Foto de Andres Oswaldo Vera Nava" class="avatar">
+    <h1>Andres Oswaldo Vera Nava</h1>
+    <p>Desarrollador Java Fullstack</p>
+  </header>
+
+  <nav>
+    <a href="#about">Sobre mí</a>
+    <a href="#services">Servicios</a>
+    <a href="#projects">Proyectos</a>
+    <a href="#skills">Habilidades</a>
+    <a href="#contact">Contacto</a>
+  </nav>
+
+  <section id="about">
+    <h2>Sobre mí</h2>
+    <p>
+      Soy un desarrollador Fullstack especializado en Java y frameworks modernos.
+      Apasionado por crear aplicaciones web escalables, seguras y atractivas. Me gusta aprender nuevas tecnologías y trabajar en equipos multidisciplinarios.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>Servicios</h2>
+    <ul>
+      <li>Desarrollo de aplicaciones web personalizadas</li>
+      <li>Integración de APIs REST y microservicios</li>
+      <li>Optimización de bases de datos SQL/NoSQL</li>
+      <li>Consultoría en arquitectura de software</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Proyectos destacados</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Sistema de Gestión Escolar</h3>
+        <p>Plataforma web desarrollada con Java Spring Boot + React para la gestión de alumnos y calificaciones.</p>
+        <p><strong>Tecnologías:</strong> Java, Spring Boot, React, MySQL</p>
+      </div>
+      <div class="card">
+        <h3>API de E-commerce</h3>
+        <p>API REST para carrito de compras e inventarios con autenticación JWT y base de datos MySQL.</p>
+        <p><strong>Tecnologías:</strong> Java, Spring Boot, MySQL</p>
+      </div>
+      <div class="card">
+        <h3>2gether</h3>
+        <p>Red social para intercambio mutuo de conocimientos.</p>
+        <p><strong>Tecnologías:</strong> Java, Spring Boot, React, MySQL</p>
+        <p><a href="https://github.com/IvanGamezAlvarez/2gether" target="_blank">GitHub - IvanGamezAlvarez/2gether</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Habilidades</h2>
+    <div class="skills-icons-list">
+      <div class="skill-icon-card">
+        <!-- Java minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f89820"/><path d="M30 60 Q50 80 70 60" stroke="#fff" stroke-width="6" fill="none"/><circle cx="50" cy="50" r="15" fill="#fff"/><circle cx="50" cy="50" r="10" fill="#f89820"/></svg>
+        <span class="skill-name">Java</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- Spring minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#6db33f"/><ellipse cx="50" cy="60" rx="22" ry="10" fill="#fff"/><path d="M45 55 Q50 40 55 55" stroke="#6db33f" stroke-width="4" fill="none"/></svg>
+        <span class="skill-name">Spring Boot</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- HTML5 minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e34c26"/><rect x="35" y="30" width="30" height="40" rx="7" fill="#fff"/><text x="50" y="66" text-anchor="middle" font-size="30" fill="#e34c26" font-family="Poppins">5</text></svg>
+        <span class="skill-name">HTML5</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- CSS3 minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#264de4"/><rect x="35" y="30" width="30" height="40" rx="7" fill="#fff"/><text x="50" y="66" text-anchor="middle" font-size="30" fill="#264de4" font-family="Poppins">3</text></svg>
+        <span class="skill-name">CSS3</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- JS minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f7df1e"/><rect x="35" y="30" width="30" height="40" rx="7" fill="#222"/><text x="50" y="66" text-anchor="middle" font-size="30" fill="#f7df1e" font-family="Poppins">JS</text></svg>
+        <span class="skill-name">JavaScript</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- React minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#61dafb"/><circle cx="50" cy="50" r="18" fill="#fff"/><circle cx="50" cy="50" r="10" fill="#61dafb"/><ellipse cx="50" cy="50" rx="28" ry="10" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="50" rx="10" ry="28" fill="none" stroke="#fff" stroke-width="4"/></svg>
+        <span class="skill-name">React</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- Angular minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#dd0031"/><polygon points="50,28 70,70 30,70" fill="#fff"/></svg>
+        <span class="skill-name">Angular</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- MySQL minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#00758f"/><ellipse cx="50" cy="55" rx="22" ry="11" fill="#fff"/><ellipse cx="50" cy="55" rx="22" ry="7" fill="#00758f"/></svg>
+        <span class="skill-name">MySQL</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- Git minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f05133"/><circle cx="50" cy="50" r="16" fill="#fff"/><rect x="48" y="40" width="4" height="20" fill="#f05133"/><rect x="40" y="48" width="20" height="4" fill="#f05133"/></svg>
+        <span class="skill-name">Git</span>
+      </div>
+      <div class="skill-icon-card">
+        <!-- GitHub minimalista -->
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#222"/><ellipse cx="50" cy="57" rx="17" ry="10" fill="#fff"/><rect x="41" y="38" width="18" height="9" rx="4" fill="#fff"/></svg>
+        <span class="skill-name">GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contacto</h2>
+    <div class="contact-email">
+      Email: andrevn84@gmail.com
+    </div>
+    <div class="contact-icons">
+      <a class="contact-link" href="https://www.linkedin.com/in/andresosvera" target="_blank">
+        <!-- LinkedIn SVG logo -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#0077b5"><rect width="32" height="32" rx="8"/><path fill="#fff" d="M11.3 24.5H8.1V13H11.3V24.5ZM9.7 11.7C8.6 11.7 7.7 10.8 7.7 9.7C7.7 8.6 8.6 7.7 9.7 7.7C10.8 7.7 11.7 8.6 11.7 9.7C11.7 10.8 10.8 11.7 9.7 11.7ZM24.5 24.5H21.3V18.3C21.3 16.9 20.8 16.1 19.8 16.1C18.9 16.1 18.4 16.8 18.4 18.3V24.5H15.2V13H18.3V14.4C18.7 13.6 19.6 12.7 21 12.7C23.2 12.7 24.5 14.1 24.5 17.1V24.5Z"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-link" href="https://github.com/Andresztar" target="_blank">
+        <!-- GitHub SVG logo -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#222"><rect width="32" height="32" rx="8"/><path fill="#fff" d="M16 7C11.6 7 8 10.6 8 15C8 18.3 10.1 21.1 13.2 22.1C13.7 22.2 13.9 21.9 13.9 21.6C13.9 21.3 13.9 20.5 13.9 19.7C11.7 20.1 11.2 18.7 11.2 18.7C10.7 17.7 10 17.5 10 17.5C9 16.8 10.1 16.8 10.1 16.8C11.2 16.9 11.8 17.9 11.8 17.9C12.8 19.6 14.4 19.1 15 18.9C15.1 18.2 15.4 17.7 15.7 17.4C13.8 17.2 11.8 16.5 11.8 13.6C11.8 12.7 12.1 12 12.7 11.4C12.6 11.2 12.3 10.3 12.8 9.1C12.8 9.1 13.5 8.9 13.9 9.7C14.5 9.5 15.1 9.4 15.7 9.4C16.3 9.4 16.9 9.5 17.5 9.7C17.9 8.9 18.6 9.1 18.6 9.1C19.1 10.3 18.8 11.2 18.7 11.4C19.3 12 19.6 12.7 19.6 13.6C19.6 16.5 17.6 17.2 15.7 17.4C16.1 17.8 16.4 18.6 16.4 19.7C16.4 21.3 16.4 22.2 16.9 22.1C20 21.1 22 18.3 22 15C22 10.6 18.4 7 16 7Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Andres Oswaldo Vera Nava - Portafolio Java Fullstack</p>
+  </footer>
+
+</body>
+</html>
